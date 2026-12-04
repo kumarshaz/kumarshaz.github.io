@@ -1,13 +1,13 @@
 ---
 title: "Five Viral AI Code-Review Myths—Tested Against 130,000+ Production Pull Requests"
 description: "Testing 2026's five loudest AI code-review claims against 99,454 CodeRabbit PRs, 33,596 coding-agent PRs, 6,004 human reviews, and 10,410 bare-git SZZ commit histories—where three popular intuitions turn out flatly wrong."
-pubDate: 2026-11-22
+pubDate: 2026-12-01
 heroImage: '../../assets/five-viral-ai-code-review-myths.jpeg'
 category: "Essay"
 tags: ["Architecture", "AI", "SDLC", "Code Review", "Research"]
-readingTime: "12 min read"
+readingTime: "15 min read"
 status: "Published"
-docId: "ARCH-2026-10"
+docId: "ARCH-2026-12"
 ---
 
 > **Empirical Provenance & Open-Science Replication:** This essay is **Part 1 of a 3-part empirical series** grounded in my SSRN preprint ([**SSRN Abstract `7742641`**](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7742641) · PDF/Markdown in [`pr-review-replication/paper/`](https://github.com/kumarshaz/pr-review-replication/tree/main/paper)), archived permanently on Zenodo (**Dataset DOI:** [`10.5281/zenodo.24452362`](https://doi.org/10.5281/zenodo.24452362) · [`zenodo.org/records/24452362`](https://zenodo.org/records/24452362)), and backed by my standalone open-science replication package ([**`kumarshaz/pr-review-replication`**](https://github.com/kumarshaz/pr-review-replication) — **`81/81` assertions passing**, `36/36` SHA-256 verified artifacts in [`VERIFICATION_REPORT.md`](https://github.com/kumarshaz/pr-review-replication/blob/main/replication/VERIFICATION_REPORT.md)). Every statistic below is computed directly from verifiable open-source repository telemetry with zero synthetic data and Benjamini-Hochberg false discovery rate (`BH-FDR`) correction (`q < 0.05` across headline claims): **`99,454`** CodeRabbit OSS pull requests (`457` active tenure repositories), **`33,596`** AIDev autonomous coding-agent PRs paired with **`6,618`** human baselines (`>= 100`-star repos), **`6,004`** formal human reviews across **`2,491`** distinct maintainers, **`553`** reparsed `TypeSafe Jev` decision-model PRs (`N = 312` formally hydrated), and **`10,410`** commit-attributed merged PRs traced through **`300`** local bare-git SZZ histories.
@@ -179,7 +179,7 @@ The pathology isn't burst volume; it is **structural senior centralization**. Or
 
 **The Ground Truth:** Pull-request review is **not commutative**: `Review(Bot, Human) != Review(Human, Bot)`.
 
-Across `1,694` uncensored human-reviewed AIDev pull requests with verified timestamp ordering, look at what happens the moment a Tier-1 prose review bot comments *before* a human versus when a human speaks *first*:
+Across `1,691` timestamp-ordered human-reviewed AIDev pull requests (out of `1,694` uncensored human-reviewed PRs; `3` simultaneous/indeterminate timestamps excluded), look at what happens the moment a Tier-1 prose review bot comments *before* a human versus when a human speaks *first*:
 
 | Arrival Order | PRs (`N`) | Human `CHANGES_REQUESTED` Veto % | Bare `APPROVED` Rubber-Stamp % | Median Review-to-Merge |
 | :--- | ---: | ---: | ---: | ---: |
@@ -192,6 +192,8 @@ That is the **Bot-First Anchoring Law**:
 - Letting an AI review bot speak first collapses human `CHANGES_REQUESTED` vetoes by **`7.1x`** (**`26.74% -> 3.76%`**, `-22.99 pp`, `p = 2.29e-13`, `q < 1e-6`, Power **`100%`**).
 - Bare rubber-stamp approvals surge **`+22.34 pp`** (**`29.07% -> 51.41%`**, `p = 1.55e-4`, `q = 6.19e-4`, Power **`97.33%`**).
 - Median review-to-merge latency compresses **`4.20x`** (**`160.3 min -> 38.2 min`**, Mann-Whitney `p = 8.01e-4`, `q = 2.94e-3`).
+
+One honest caveat on causality: comparing `Human_First` (`N = 86`) against `Bot_First` (`N = 426`) is observational, since longer-lived, higher-complexity PRs naturally give human reviewers more chance to arrive before a slower or manually triggered bot. That is why I anchor the suppression mechanism in the **`191`-repo paired intra-repository control** (`N = 3,121`: **`16.11% -> 10.50%`**, `p = 2.48e-5`, Power `99.19%`), which holds repository culture constant, and in the **`2+ Humans` vs. `1 Human + 1 Bot`** comparison below (**`24.99% -> 3.91%`**, Power `100%`).
 
 And stacking a second bot makes it worse, not safer. Across `2,138` reviewed PRs, adding **`2+` bots beside a solo human drops human CR vetoes to `2.20%`** (`4/182`, `p = 4.86e-3`, Power `94.11%`) versus `7.92%` (`155/1,956`) for a solo human with zero bots. Replacing a second human reviewer with an AI bot (`2+ Humans` vs. `1 Human + 1 Bot`, `N = 2,953`) collapses human vetoes from **`24.99%` down to `3.91%`** (Power `100%`).
 
