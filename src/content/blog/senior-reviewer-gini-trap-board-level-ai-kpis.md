@@ -1,16 +1,16 @@
 ---
 title: "The Senior Reviewer Gini Trap (0.675): Replacing Vanity AI Velocity Metrics with Board-Level Engineering KPIs"
 description: "Across 99,454 CodeRabbit PRs and 2,491 human maintainers, QBR vanity metrics hide a silent liability: 91.8% of reviews fall on 6y+ veterans while ambient bot noise fossilizes past Day 181. Here are the four KPIs to put on your board deck instead."
-pubDate: 2026-11-22
+pubDate: 2026-12-02
 heroImage: '../../assets/senior-reviewer-gini-trap-board-level-ai-kpis.jpeg'
 category: "Perspective"
 tags: ["Engineering Leadership", "AI", "Architecture", "Metrics", "Governance", "Strategy"]
 readingTime: "10 min read"
 status: "Published"
-docId: "ARCH-2026-12"
+docId: "ARCH-2026-14"
 ---
 
-> **Empirical Provenance & Open-Science Replication:** This executive perspective is **Part 3 of a 3-part empirical series** grounded in my SSRN preprint ([**SSRN Abstract `7742641`**](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7742641) · PDF/Markdown in [`pr-review-replication/paper/`](https://github.com/kumarshaz/pr-review-replication/tree/main/paper)), archived permanently on Zenodo (**Dataset DOI:** [`10.5281/zenodo.24452362`](https://doi.org/10.5281/zenodo.24452362) · [`zenodo.org/records/24452362`](https://zenodo.org/records/24452362)), and backed by my standalone open-science replication package ([**`kumarshaz/pr-review-replication`**](https://github.com/kumarshaz/pr-review-replication) — **`81/81` assertions passing**, `36/36` SHA-256 verified artifacts in [`VERIFICATION_REPORT.md`](https://github.com/kumarshaz/pr-review-replication/blob/main/replication/VERIFICATION_REPORT.md)). Every number below comes from zero-fabrication repository telemetry (`BH-FDR q < 0.05` across headline claims): **`99,454`** CodeRabbit OSS pull requests (`87,899` fixed-cohort PRs across `362` repositories surviving `>= 61` days), **`2,491`** distinct human reviewers spanning **`16,886`** formal review events and **`3,615`** GitHub-matched tenure records, and **`10,410`** commit-attributed merged PRs across **`300`** local bare-git SZZ clones.
+> **Empirical Provenance (Part 3 of 3):** Grounded in my [**SSRN `7742641`**](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7742641) preprint ([`paper/`](https://github.com/kumarshaz/pr-review-replication/tree/main/paper)), Zenodo DOI [**`10.5281/zenodo.24452362`**](https://doi.org/10.5281/zenodo.24452362), and [**`kumarshaz/pr-review-replication`**](https://github.com/kumarshaz/pr-review-replication) (**`81/81`** assertions passing, `36/36` SHA-256 artifacts in [`VERIFICATION_REPORT.md`](https://github.com/kumarshaz/pr-review-replication/blob/main/replication/VERIFICATION_REPORT.md)). Zero-fabrication telemetry (`BH-FDR q < 0.05`): **`99,454`** CodeRabbit PRs (`87,899` fixed-cohort PRs / `362` repos `>= 61` days), **`2,491`** human reviewers (**`16,886`** formal reviews; **`3,615`** tenure records), and **`10,410`** merged PRs across **`300`** bare-git SZZ clones.
 
 Walk into almost any enterprise Quarterly Business Review (QBR) in late 2026, and the engineering leadership slide deck celebrates two glowing green metrics:
 
@@ -38,6 +38,8 @@ Across **`2,491` distinct human maintainers**, review workload concentrates at *
 | **`6y+` Veterans** | **`91.8%`** (`3,317`) | **`6.39%`** | `28.91%` | **Over-concentrated bottleneck** defaulting to pattern-matching triage |
 | **`2–6y` Mid-Tenure** | **`6.1%`** (`220`) | **`13.64%`** (`2.1x` veterans) | `33.18%` | **Highest-scrutiny asset**, severely under-allocated |
 | **`<2y` Newcomers** | **`2.2%`** (`78`) | **`1.28%`** | `29.49%` | Low institutional authority; rarely vetoes architectural drift |
+
+*(Rounding note: Cohort counts sum to `3,317 + 220 + 78 = 3,615`; displayed shares `91.8% + 6.1% + 2.2% = 100.1%` reflect 1-decimal rounding of `91.76%`, `6.09%`, and `2.16%`.)*
 
 Read that middle row twice. **`2–6y` mid-tenure engineers issue `CHANGES_REQUESTED` vetoes at `13.64%`—more than twice the scrutiny rate of `6y+` veterans (`6.39%`)**—yet they receive only **`6.1%`** of review assignments while `91.8%` piles onto veteran principals. *(Full burst, tenure, and Gini calculations: [`nq08_queue_burst_and_fatigue_log.csv`](https://github.com/kumarshaz/pr-review-replication/blob/main/replication/results/pr_review/data_tables/nq08_queue_burst_and_fatigue_log.csv), [`analyzed_human_reviewed_prs_log.csv`](https://github.com/kumarshaz/pr-review-replication/blob/main/replication/results/pr_review/data_tables/analyzed_human_reviewed_prs_log.csv), and [`open_questions_nq01_nq08_results.json`](https://github.com/kumarshaz/pr-review-replication/blob/main/replication/results/pr_review/open_questions_nq01_nq08_results.json).)*
 
@@ -73,11 +75,11 @@ Even mature engineering organizations that try to measure post-merge defects get
 
 | Language Tier | Coding-Agent 30d SZZ (`N`) | Human Baseline 30d SZZ (`N`) | Agent Cold-File 30d SZZ | 30d Bugfix File Churn (Agent vs. Human) | Executive Risk Posture |
 | :--- | ---: | ---: | ---: | ---: | :--- |
-| **`Compiled_Systems`** (Rust, C++) | **`33.19%`** (`452`) | `32.41%` (`216`) | `22.93%` (Human `20.57%`) | `18.11%` vs. `13.76%` | **Near parity** — strict compiler invariants absorb agent errors |
+| **`Compiled_Systems`** (Rust, C++, Go, Zig) | **`33.19%`** (`452`) | `32.41%` (`216`) | `22.93%` (Human `20.57%`) | `18.11%` vs. `13.76%` | **Near parity** — strict compiler invariants absorb agent errors |
 | **`Dynamic_Gradual`** (Python, JS/TS) | `42.23%` (`2,543`) | `46.03%` (`1,460`) | `26.93%` (Human `27.13%`) | `25.29%` vs. `25.44%` | **Moderate watch** — enforce cold-file tests & schema contracts |
-| **`Managed_OO`** (Java, C#) | **`56.16%`** (`536`) | **`25.00%`** (`56`) | **`35.71%`** | **`42.24%` vs. `10.23%`** | **High enterprise alert** — requires executable architecture tests (`ArchUnit` / `NetArchTest`) |
+| **`Managed_OO`** (Java, C#) | **`56.16%`** (`536`) | **`25.00%`** (`56`) | **`35.71%`** (Human `8.82%`) | **`42.24%` vs. `10.23%`** | **High enterprise alert** — requires executable architecture tests (`ArchUnit` / `NetArchTest`) |
 
-Notice the strategic punchline for Fortune 500 CTOs: **the exact managed object-oriented stack (`Java`, `.NET / C#`) powering core banking, ERP, healthcare, and logistics estates exhibits the sharpest coding-agent defect gap (`56.16%` vs. `25.00%` human baseline; `42.24%` vs. `10.23%` bugfix file churn).** A blended company-wide average completely hides that exposure until a production incident surfaces it.
+Notice the strategic punchline for Fortune 500 CTOs: **the exact managed object-oriented stack (`Java`, `.NET / C#`) powering core banking, ERP, healthcare, and logistics estates exhibits the sharpest coding-agent defect gap (`56.16%` vs. `25.00%` human baseline—with non-overlapping 95% Wilson CIs of `[51.9%, 60.3%]` vs. `[15.5%, 37.7%]` even across the modest `N = 56` human `Managed_OO` baseline—and `42.24%` vs. `10.23%` bugfix file churn).** A blended company-wide average completely hides that exposure until a production incident surfaces it.
 
 ```mermaid
 ---
