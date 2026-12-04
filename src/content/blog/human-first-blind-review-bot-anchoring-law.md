@@ -1,16 +1,16 @@
 ---
 title: "Human-First Blind Review: Why Letting an AI Bot Speak First Collapses Human Vetoes 7.1x"
-description: "Pull-request review is not commutative. Empirical telemetry across 1,694 human-reviewed PRs and 300 bare-git repos reveals the Bot-First Anchoring Law—and gives architects a copy-paste 4-stage inverted PR pipeline."
-pubDate: 2026-11-22
+description: "Pull-request review is not commutative. Empirical telemetry across 1,691 timestamp-ordered human-reviewed PRs and 300 bare-git repos reveals the Bot-First Anchoring Law—and gives architects a copy-paste 4-stage inverted PR pipeline."
+pubDate: 2026-12-02
 heroImage: '../../assets/human-first-blind-review-bot-anchoring-law.jpeg'
 category: "Practitioner Note"
 tags: ["Architecture", "DevOps", "AI", "SDLC", "Code Review", "Governance"]
 readingTime: "11 min read"
 status: "Published"
-docId: "ARCH-2026-11"
+docId: "ARCH-2026-13"
 ---
 
-> **Empirical Provenance & Open-Science Replication:** This practitioner note is **Part 2 of a 3-part empirical series** grounded in my SSRN preprint ([**SSRN Abstract `7742641`**](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7742641) · PDF/Markdown in [`pr-review-replication/paper/`](https://github.com/kumarshaz/pr-review-replication/tree/main/paper)), archived permanently on Zenodo (**Dataset DOI:** [`10.5281/zenodo.24452362`](https://doi.org/10.5281/zenodo.24452362) · [`zenodo.org/records/24452362`](https://zenodo.org/records/24452362)), and backed by my standalone replication repository ([**`kumarshaz/pr-review-replication`**](https://github.com/kumarshaz/pr-review-replication) — **`81/81` assertions passing**, `36/36` SHA-256 verified artifacts in [`VERIFICATION_REPORT.md`](https://github.com/kumarshaz/pr-review-replication/blob/main/replication/VERIFICATION_REPORT.md)). Every number below comes from zero-fabrication telemetry (`BH-FDR q < 0.05` across headline claims): **`1,694`** uncensored human-reviewed AIDev pull requests with timestamped arrival order, **`2,953`** second-reviewer displacement comparisons, **`2,138`** stacked-bot PRs, **`312`** formally hydrated `TypeSafe Jev` decision-model PRs, and **`10,410`** commit-attributed merged PRs traced through **`300`** local bare-git SZZ histories.
+> **Empirical Provenance (Part 2 of 3):** Grounded in my SSRN preprint ([**SSRN `7742641`**](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7742641) · [`paper/`](https://github.com/kumarshaz/pr-review-replication/tree/main/paper)), archived on Zenodo (**DOI:** [`10.5281/zenodo.24452362`](https://doi.org/10.5281/zenodo.24452362)), and verified in [**`kumarshaz/pr-review-replication`**](https://github.com/kumarshaz/pr-review-replication) (**`81/81`** assertions, **`36/36`** SHA-256 artifacts in [`VERIFICATION_REPORT.md`](https://github.com/kumarshaz/pr-review-replication/blob/main/replication/VERIFICATION_REPORT.md)). Zero-fabrication telemetry (`BH-FDR q < 0.05`): **`1,691`** timestamp-ordered human-reviewed AIDev PRs (out of `1,694` uncensored; `3` simultaneous/indeterminate timestamps excluded), **`2,953`** second-reviewer comparisons, **`2,138`** stacked-bot PRs, **`312`** hydrated `TypeSafe Jev` PRs, and **`10,410`** commit-attributed merged PRs across **`300`** bare-git SZZ histories.
 
 Almost every engineering team rolling out AI code review in 2026 wires the exact same GitHub webhook:
 
@@ -34,7 +34,7 @@ When an automated prose reviewer speaks first on a pull request—keep in mind t
 
 ## 1. The Empirical Proof: The Bot-First Anchoring Law
 
-Across `1,694` uncensored human-reviewed coding-agent PRs with verified event timestamps, flipping who speaks first—**Human before Bot** versus **Bot before Human**—produces one of the sharpest behavioral cliffs in modern software engineering telemetry:
+Across `1,691` timestamp-ordered human-reviewed AIDev pull requests (out of `1,694` uncensored human-reviewed PRs; `3` simultaneous/indeterminate timestamps excluded), flipping who speaks first—**Human before Bot** versus **Bot before Human**—produces one of the sharpest behavioral cliffs in modern software engineering telemetry:
 
 | Review Topology / Ordering | PRs (`N`) | Human `CHANGES_REQUESTED` Veto % | Bare `APPROVED` Rubber-Stamp % | Median Review-to-Merge | Statistical Strength |
 | :--- | ---: | ---: | ---: | ---: | :--- |
@@ -48,10 +48,12 @@ Even inside a strict paired intra-repository control across **`191` shared repos
 
 Read those numbers as a systems architect, not a vendor salesperson:
 
-1. Letting a bot speak first destroys **`86%` of human `CHANGES_REQUESTED` vetoes** (`26.74% -> 3.76%`).
+1. Letting a bot speak first is associated with an **`86%` collapse in human `CHANGES_REQUESTED` vetoes** (`26.74% -> 3.76%`).
 2. It surges bare rubber-stamp approvals **`+22.34 pp`** (`29.07% -> 51.41%`, `p = 1.55e-4`, Power `97.33%`).
 3. It compresses review-to-merge time **`4.20x`** (`160.3 min -> 38.2 min`, `p = 8.01e-4`). Teams celebrate that `4.2x` speedup in quarterly velocity decks without realizing they didn't make review faster—they just sedated the reviewer.
 4. Stacking **`2+` AI review bots** beside a solo human drives human vetoes down to **`2.20%`**. More bots do not create defense-in-depth; they trigger classic bystander diffusion of responsibility.
+
+A skeptic should note that `Human_First` (`N = 86`) versus `Bot_First` (`N = 426`) is observational: harder PRs stay open longer, giving human reviewers more chance to arrive before a bot comments. That is why the **`191`-repository paired intra-repository control** (`16.11% -> 10.50%`, `p = 2.48e-5`) and the **`2+ Humans` versus `1 Human + 1 Bot` contrast** (`24.99% -> 3.91%`) matter—they provide the within-repo and reviewer-quorum confirmation that adding a bot still collapses human vetoes.
 
 ---
 
@@ -169,7 +171,7 @@ You can deploy all four stages inside an afternoon without purchasing a single n
 
 ### A. `.coderabbit.yaml` — Suppress Bot-First Anchoring, Keep Deterministic Static Tools
 
-Disable automatic prose walkthroughs on Tier-1 paths so bots never speak before humans, suppress noisy "All Clear" poems/summaries, and keep deterministic scanners running as quiet checks:
+Disable automatic prose walkthroughs on Tier-1 repositories so bots never speak before humans (or use `path_filters` to scope exclusions in a monorepo), suppress noisy "All Clear" poems/summaries, and keep deterministic scanners running as quiet checks:
 
 ```yaml
 # .coderabbit.yaml — Human-First Blind Review Policy for Tier-1 Repositories
@@ -258,6 +260,7 @@ on: [pull_request]
 
 jobs:
   cold-file-test-check:
+    name: stage2 / cold-file-test-mandate
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -268,13 +271,14 @@ jobs:
         run: |
           BASE_SHA="${{ github.event.pull_request.base.sha }}"
           HEAD_SHA="${{ github.event.pull_request.head.sha }}"
+          TEST_RE='(^|/)(test|tests|spec|specs|__tests__)/|(^|/)test_[^/]+\.py$|(\.|_)(test|spec|tests)\.|Tests?\.(cs|java|ts|tsx|py|go|rs)$'
 
-          CHANGED_SRC=$(git diff --name-only "$BASE_SHA" "$HEAD_SHA" \
+          CHANGED_SRC=$(git diff --name-only "$BASE_SHA...$HEAD_SHA" \
             | grep -E '\.(cs|java|ts|tsx|py|go|rs)$' \
-            | grep -Ev '(test|spec|__tests__|Tests/)' || true)
+            | grep -Eiv "$TEST_RE" || true)
 
-          CHANGED_TESTS=$(git diff --name-only "$BASE_SHA" "$HEAD_SHA" \
-            | grep -Ei '(test|spec|__tests__|Tests/)' || true)
+          CHANGED_TESTS=$(git diff --name-only "$BASE_SHA...$HEAD_SHA" \
+            | grep -Ei "$TEST_RE" || true)
 
           if [ -z "$CHANGED_SRC" ] || [ -n "$CHANGED_TESTS" ]; then
             echo "Pass: either no production source edits or paired tests included."
@@ -282,15 +286,15 @@ jobs:
           fi
 
           COLD_FILES=""
-          for f in $CHANGED_SRC; do
-            HOT_FIXES=$(git log --since="30 days ago" --grep="fix\|bug\|revert" -i --oneline "$BASE_SHA" -- "$f" | wc -l)
+          while IFS= read -r f; do
+            HOT_FIXES=$(git log --since="30 days ago" -E --grep="fix|bug|revert" -i --oneline "$BASE_SHA" -- "$f" | wc -l)
             if [ "$HOT_FIXES" -eq 0 ]; then
-              COLD_FILES="$COLD_FILES $f"
+              COLD_FILES="${COLD_FILES:+$COLD_FILES, }$f"
             fi
-          done
+          done <<< "$CHANGED_SRC"
 
           if [ -n "$COLD_FILES" ]; then
-            echo "::error::Cold production files modified without paired test edits:$COLD_FILES"
+            echo "::error::Cold production files modified without paired test edits: $COLD_FILES"
             exit 1
           fi
 ```
