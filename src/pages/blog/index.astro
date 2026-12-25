@@ -7,9 +7,13 @@ import FormattedDate from '../../components/FormattedDate.astro';
 import Header from '../../components/Header.astro';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../../consts';
 
-const posts = (await getCollection('blog')).sort(
-	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
-);
+const posts = (await getCollection('blog')).sort((a, b) => {
+	const dateDiff = b.data.pubDate.valueOf() - a.data.pubDate.valueOf();
+	if (dateDiff !== 0) return dateDiff;
+	const docDiff = (b.data.docId ?? '').localeCompare(a.data.docId ?? '');
+	if (docDiff !== 0) return docDiff;
+	return b.id.localeCompare(a.id);
+});
 
 const allTags = [...new Set(posts.flatMap((post) => post.data.tags ?? []))];
 

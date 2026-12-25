@@ -10,12 +10,14 @@ status: "Published"
 docId: "ARCH-2026-13"
 ---
 
-> **Empirical Provenance (Part 2 of 3):** Grounded in my SSRN preprint ([**SSRN `7742641`**](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7742641) · [`paper/`](https://github.com/kumarshaz/pr-review-replication/tree/main/paper)), archived on Zenodo (**DOI:** [`10.5281/zenodo.24452362`](https://doi.org/10.5281/zenodo.24452362)), and verified in [**`kumarshaz/pr-review-replication`**](https://github.com/kumarshaz/pr-review-replication) (**`81/81`** assertions, **`36/36`** SHA-256 artifacts in [`VERIFICATION_REPORT.md`](https://github.com/kumarshaz/pr-review-replication/blob/main/replication/VERIFICATION_REPORT.md)). Zero-fabrication telemetry (`BH-FDR q < 0.05`): **`1,691`** timestamp-ordered human-reviewed AIDev PRs (out of `1,694` uncensored; `3` simultaneous/indeterminate timestamps excluded), **`2,953`** second-reviewer comparisons, **`2,138`** stacked-bot PRs, **`312`** hydrated `TypeSafe Jev` PRs, and **`10,410`** commit-attributed merged PRs across **`300`** bare-git SZZ histories.
+> **Empirical Provenance (Part 2 of 3):** Grounded in my SSRN preprint ([**SSRN Abstract `7742641`**](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7742641) · PDF/Markdown in [`paper/`](https://github.com/kumarshaz/pr-review-replication/tree/main/paper)), archived permanently on Zenodo (**DOI:** [`10.5281/zenodo.24452362`](https://doi.org/10.5281/zenodo.24452362) · [`zenodo.org/records/24452362`](https://zenodo.org/records/24452362)), and backed by [**`kumarshaz/pr-review-replication`**](https://github.com/kumarshaz/pr-review-replication) (**`81/81`** assertions passing, **`36/36`** SHA-256 verified artifacts in [`VERIFICATION_REPORT.md`](https://github.com/kumarshaz/pr-review-replication/blob/main/replication/VERIFICATION_REPORT.md)). Zero-fabrication telemetry with Benjamini-Hochberg false discovery rate (`BH-FDR`) correction (`q < 0.05` across headline claims): **`1,691`** timestamp-ordered human-reviewed AIDev PRs (out of `1,694` uncensored; `3` simultaneous/indeterminate timestamps excluded), **`2,953`** second-reviewer comparisons, **`2,138`** stacked-bot PRs, **`553`** reparsed `TypeSafe Jev` decision-model PRs (`N = 312` formally hydrated across 3 repos; `N = 348` wider pooled coding-agent set), and **`10,410`** commit-attributed merged PRs across **`300`** bare-git SZZ histories.
+>
+> **Series Navigation:** [← Part 1: Five Myths & Pipeline](/blog/five-viral-ai-code-review-myths/) · **Part 2: Human-First Blind Review (You are here)** · [Part 3: Senior Reviewer Gini Trap & Board KPIs →](/blog/senior-reviewer-gini-trap-board-level-ai-kpis/)
 
 Almost every engineering team rolling out AI code review in 2026 wires the exact same GitHub webhook:
 
 ```text
-pull_request: opened  -->  AI Review Bot posts 3,000-char walkthrough  -->  Human Reviewer assigned
+pull_request: opened  -->  AI Review Bot posts 3,000-char walkthrough summary  -->  Human Reviewer assigned
 ```
 
 The assumption feels airtight: *"Let the bot do a fast first pass, clean up the obvious issues, and hand a pre-digested diff to our senior engineer."*
@@ -68,12 +70,14 @@ config:
 ---
 flowchart TB
     %% title: Legacy Bot-First Stacked Pipeline vs. Inverted Human-First Blind Pipeline
+    accTitle: Legacy Bot-First Stacked Pipeline vs. Inverted Human-First Blind Pipeline
+    accDescr: Compares the legacy bot-first PR pipeline (3.76% human veto, 51.41% rubber-stamp, and 61.22% 30-day SZZ defects on force-pushed PRs) against the inverted 4-stage human-first blind review pipeline.
     subgraph Legacy["1. Legacy Bot-First Stacked Pipeline (Anchoring & Escape)"]
         L1["PR Opened\n(Coding Agent or Human)"]:::intakeNode
-        L2["Stacked Prose Bots Fire First\n(3,000+ Chars & All-Clear Badge)"]:::warnNode
-        L3["Anchored Human Review\n(3.76% CR Veto / 51.4% Stamping)"]:::dangerNode
+        L2["Stacked Prose Bots Fire First\n(3,000+ Char Walkthrough & All-Clear)"]:::warnNode
+        L3["Anchored Human Review\n(3.76% CR Veto / 51.41% Stamping)"]:::dangerNode
         L4["Post-Review Force-Push Allowed\n(Stale Approvals Stay Green)"]:::dangerNode
-        L5["Production Merge\n(61.22% 30d SZZ Defect Hazard)"]:::dangerNode
+        L5["Production Merge\n(61.22% 30d SZZ if Force-Pushed)"]:::dangerNode
     end
 
     subgraph Inverted["2. Inverted 4-Stage Pipeline (Deterministic + Human-First)"]
@@ -147,7 +151,7 @@ Why the asymmetry? Experienced human engineers carry implicit domain memory when
 Once Stage 1 (static/contract/decision gates) and Stage 2 (cold-file tests) pass silently, assign the human reviewer to a **clean, unanchored PR thread**:
 
 - Suppress all automatic prose LLM review comments on `pull_request: opened` across Tier-1 paths (`auth/`, `payments/`, `settlement/`, `domain/`, `infra/`, `terraform/`, `.github/workflows/`).
-- Require the author (human or agent) to fill out a **structured PR description**—as Part 1 demonstrated, `3,000+`-char author intent triples human CR vetoes (`3.07x`: `7.17% -> 22.02%`) and cuts rubber-stamping `-46.1%`.
+- Require the author (human or agent) to fill out a **structured PR description**—as [Part 1's Myth 1](/blog/five-viral-ai-code-review-myths/#1-myth-1-reversed-long-ai-pr-descriptions-cause-rubber-stamping) demonstrated, `3,000+`-char author intent triples human CR vetoes (`3.07x`: `7.17% -> 22.02%`) and cuts rubber-stamping `-46.1%`.
 - Let the human submit their independent first-pass review (`APPROVED` or `CHANGES_REQUESTED`) *blind* to LLM prose.
 - Only *after* the human verdict—if the reviewer wants a secondary sanity sweep—trigger the prose assistant manually via an explicit slash command (`/review` or `@coderabbitai review`).
 
@@ -161,13 +165,13 @@ Even the sharpest human-first review is worthless if the author or coding agent 
 | **`Cohort B` (Human-Only)** | `37.49%` (`418/1,115`) | **`53.85%`** (`35/65`) | **`+16.36 pp`** (`+43.6%` rel.) | `p = 0.0084`, `q = 0.0217` |
 | **`ALL_u30` (All Uncensored PRs)** | `42.08%` (`1,610/3,826`) | **`50.00%`** (`106/212`) | **`+7.92 pp`** (`+18.8%` rel.) | `p = 0.0232`, `q = 0.0466` |
 
-In bot-assisted workflows, a post-review force-push pushes 30-day post-merge defect rates past **61%** ([`nq04_pingpong_rework_szz_log.csv`](https://github.com/kumarshaz/pr-review-replication/blob/main/replication/results/pr_review/data_tables/nq04_pingpong_rework_szz_log.csv) · [`open_questions_nq01_nq08_results.json`](https://github.com/kumarshaz/pr-review-replication/blob/main/replication/results/pr_review/open_questions_nq01_nq08_results.json)). Enforce append-only review commits after the first review event, block force-pushes on active PR branches (or at minimum reject stale approvals automatically with `dismiss_stale_reviews: true`), and require re-approval on every post-review diff mutation.
+In bot-assisted workflows, a post-review force-push pushes 30-day post-merge defect rates past **61%** ([`nq04_pingpong_rework_szz_log.csv`](https://github.com/kumarshaz/pr-review-replication/blob/main/replication/results/pr_review/data_tables/nq04_pingpong_rework_szz_log.csv) · [`open_questions_nq01_nq08_results.json`](https://github.com/kumarshaz/pr-review-replication/blob/main/replication/results/pr_review/open_questions_nq01_nq08_results.json)). Enforce append-only review commits after the first review event, block force-pushes on active PR branches (or at minimum reject stale approvals automatically with `dismiss_stale_reviews_on_push: true`), and require re-approval on every post-review diff mutation.
 
 ---
 
 ## 4. Copy-Paste Production Configuration Pack
 
-You can deploy all four stages inside an afternoon without purchasing a single new SaaS license.
+You can deploy all four stages on GitHub inside an afternoon without purchasing a single new SaaS license. *(GitLab teams can map the same four stages directly to MR approval rules, push-rule force-push blocks, and equivalent CI jobs.)*
 
 ### A. `.coderabbit.yaml` — Suppress Bot-First Anchoring, Keep Deterministic Static Tools
 
@@ -299,6 +303,23 @@ jobs:
           fi
 ```
 
+### D. `.github/pull_request_template.md` — Structured Author Intent (`Stage 3`)
+
+Pair human-first ordering with a short template that captures inspectable author claims—operationalizing [Part 1's Myth 1 finding](/blog/five-viral-ai-code-review-myths/#1-myth-1-reversed-long-ai-pr-descriptions-cause-rubber-stamping) (`3.07x` human CR lift on structured `3,000+`-char descriptions vs. terse `<100`-char stubs):
+
+```markdown
+## What Changed & Why
+<!-- Summarize the business/technical intent and linked issue or ADR -->
+
+## Invariants & Blast Radius
+<!-- Which contracts, schemas, auth paths, or cold modules move? -->
+
+## Verification Evidence
+- [ ] Pre-flight CI gates pass (SAST, architecture boundary tests, contracts)
+- [ ] Paired tests added for any modified cold production files (last 30d)
+- [ ] Rollback / feature-flag path noted for Tier-1 changes
+```
+
 ---
 
 ## 5. Radical Contextualism: Where Human-First Blind Review Hurts
@@ -311,9 +332,9 @@ Apply **Radical Contextualism** by tiering repositories and path globs explicitl
 
 | Service / Path Tier | Examples | Stage 1 (Blocking Pre-Flight) | Stage 2 (Cold-File Tests) | Stage 3 (Review Ordering) | Stage 4 (Force-Push Lock) |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Tier 1: Critical Core** | Auth, settlement/ledger, DB migrations, IaC, CI workflows, public API contracts | Mandatory blocking (SAST + `NetArchTest` / `ArchUnit` + schema diff) | **Mandatory** (`-5.47 pp` SZZ shield) | **Strict Human-First Blind Review** (`2` humans on schema/auth; zero auto prose bots) | **Hard Block** (`dismiss_stale_reviews` + `require_last_push_approval`) |
-| **Tier 2: Standard Domain** | Internal microservices, BFFs, domain handlers | Mandatory blocking | **Mandatory on coding-agent PRs** | **Human-First Blind Review** (`1` human; on-demand `/review` after human pass) | **Hard Block** |
-| **Tier 3: Low-Risk Periphery** | Docs, internal dashboards, dev scripts, sandbox prototypes | Fast lint/secret scan only | Optional | Single human or fast deterministic auto-merge | Dismiss stale approvals |
+| **Tier-1: Critical Core** | Auth, settlement/ledger, DB migrations, IaC, CI workflows, public API contracts | Mandatory blocking (SAST + `NetArchTest` / `ArchUnit` + schema diff) | **Mandatory** (`-5.47 pp` SZZ shield) | **Strict Human-First Blind Review** (`2` humans on schema/auth; zero auto prose bots) | **Hard Block** (`dismiss_stale_reviews_on_push` + `require_last_push_approval`) |
+| **Tier-2: Standard Domain** | Internal microservices, BFFs, domain handlers | Mandatory blocking | **Mandatory on coding-agent PRs** | **Human-First Blind Review** (`1` human; on-demand `/review` after human pass) | **Hard Block** |
+| **Tier-3: Low-Risk Periphery** | Docs, internal dashboards, dev scripts, sandbox prototypes | Fast lint/secret scan only | Optional | Single human or fast deterministic auto-merge | Dismiss stale approvals |
 
 ```mermaid
 ---
@@ -350,4 +371,4 @@ Keep your deterministic analyzers loud, fast, and fail-closed on the author side
 
 > **Verify Every Metric Yourself:** Read the full preprint on [**SSRN (`Abstract 7742641`)**](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7742641), inspect the frozen dataset archive on [**Zenodo (`DOI: 10.5281/zenodo.24452362`)**](https://doi.org/10.5281/zenodo.24452362), or clone [`kumarshaz/pr-review-replication`](https://github.com/kumarshaz/pr-review-replication) and run `python3 replication/run_replication.py` to independently audit all `36` SHA-256 verified JSON/CSV tables and `10,410` commit-attributed bare-git SZZ pull requests.
 
-*(In Part 1 of this series, I walked through the empirical data pipeline and all five tested AI code-review myths across 130,000+ PRs. In Part 3—The Senior Reviewer Gini Trap—I zoom up to the CTO and VP Engineering layer to replace vanity AI velocity dashboards with four verified board-level KPIs.)*
+*(In [**Part 1: Five Viral AI Code-Review Myths**](/blog/five-viral-ai-code-review-myths/), I walked through the empirical data pipeline and all five tested myths across 130,000+ PRs. In [**Part 3: The Senior Reviewer Gini Trap**](/blog/senior-reviewer-gini-trap-board-level-ai-kpis/), I zoom up to the CTO and VP Engineering layer to replace vanity AI velocity dashboards with four verified board-level KPIs.)*
