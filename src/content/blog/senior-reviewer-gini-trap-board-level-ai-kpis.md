@@ -4,13 +4,15 @@ description: "Across 99,454 CodeRabbit PRs and 2,491 human maintainers, QBR vani
 pubDate: 2026-12-02
 heroImage: '../../assets/senior-reviewer-gini-trap-board-level-ai-kpis.jpeg'
 category: "Perspective"
-tags: ["Engineering Leadership", "AI", "Architecture", "Metrics", "Governance", "Strategy"]
+tags: ["Engineering Leadership", "AI", "Architecture", "SDLC", "Code Review", "Metrics", "Governance", "Strategy"]
 readingTime: "10 min read"
 status: "Published"
 docId: "ARCH-2026-14"
 ---
 
-> **Empirical Provenance (Part 3 of 3):** Grounded in my [**SSRN `7742641`**](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7742641) preprint ([`paper/`](https://github.com/kumarshaz/pr-review-replication/tree/main/paper)), Zenodo DOI [**`10.5281/zenodo.24452362`**](https://doi.org/10.5281/zenodo.24452362), and [**`kumarshaz/pr-review-replication`**](https://github.com/kumarshaz/pr-review-replication) (**`81/81`** assertions passing, `36/36` SHA-256 artifacts in [`VERIFICATION_REPORT.md`](https://github.com/kumarshaz/pr-review-replication/blob/main/replication/VERIFICATION_REPORT.md)). Zero-fabrication telemetry (`BH-FDR q < 0.05`): **`99,454`** CodeRabbit PRs (`87,899` fixed-cohort PRs / `362` repos `>= 61` days), **`2,491`** human reviewers (**`16,886`** formal reviews; **`3,615`** tenure records), and **`10,410`** merged PRs across **`300`** bare-git SZZ clones.
+> **Empirical Provenance (Part 3 of 3):** Grounded in my SSRN preprint ([**SSRN Abstract `7742641`**](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7742641) · PDF/Markdown in [`paper/`](https://github.com/kumarshaz/pr-review-replication/tree/main/paper)), archived permanently on Zenodo (**DOI:** [`10.5281/zenodo.24452362`](https://doi.org/10.5281/zenodo.24452362) · [`zenodo.org/records/24452362`](https://zenodo.org/records/24452362)), and backed by [**`kumarshaz/pr-review-replication`**](https://github.com/kumarshaz/pr-review-replication) (**`81/81`** assertions passing, **`36/36`** SHA-256 verified artifacts in [`VERIFICATION_REPORT.md`](https://github.com/kumarshaz/pr-review-replication/blob/main/replication/VERIFICATION_REPORT.md)). Zero-fabrication telemetry with Benjamini-Hochberg false discovery rate (`BH-FDR`) correction (`q < 0.05` across headline claims): **`99,454`** CodeRabbit OSS pull requests (`87,899` fixed-cohort PRs / `362` repos `>= 61` days), **`2,491`** distinct human maintainers (**`16,886`** formal review events; **`3,615`** tenure records), and **`10,410`** commit-attributed merged PRs across **`300`** bare-git SZZ clones.
+>
+> **Series Navigation:** [← Part 1: Five Myths & Pipeline](/blog/five-viral-ai-code-review-myths/) · [Part 2: Human-First Blind Review](/blog/human-first-blind-review-bot-anchoring-law/) · **Part 3: Senior Reviewer Gini Trap & Board KPIs (You are here)**
 
 Walk into almost any enterprise Quarterly Business Review (QBR) in late 2026, and the engineering leadership slide deck celebrates two glowing green metrics:
 
@@ -59,7 +61,7 @@ Across **`99,454` CodeRabbit OSS pull requests** (`457` tenure repositories)—v
 
 *(Methodological disclosure: The public Zenodo CodeRabbit corpus records all `99,454` PRs with `state='closed'` without a separate merged boolean, so I never invent merge rates—I track observed comment density, silence rate, close latency, and bug-label trends directly.)*
 
-Pair that permanent `4.2`-comment background hum with the **Bot-First Anchoring Law** established in Parts 1 and 2 of this series: letting a Tier-1 prose bot speak before a human collapses human `CHANGES_REQUESTED` vetoes **`7.1x`** (`26.74% -> 3.76%`, `p = 2.29e-13`, Power `100%`), surges rubber-stamping `+22.34 pp`, and stacking `2+` bots drops human vetoes to **`2.20%`** (`N = 182`; see [`nq05_review_speed_bimodality_log.csv`](https://github.com/kumarshaz/pr-review-replication/blob/main/replication/results/pr_review/data_tables/nq05_review_speed_bimodality_log.csv) and [`multi_scale_sample_persistence_log.csv`](https://github.com/kumarshaz/pr-review-replication/blob/main/replication/results/pr_review/data_tables/multi_scale_sample_persistence_log.csv)).
+Pair that permanent `4.2`-comment background hum with the **Bot-First Anchoring Law** established in [Part 1](/blog/five-viral-ai-code-review-myths/#4-myth-4-refuted-letting-an-ai-bot-speak-first-is-harmless-defense-in-depth) and [Part 2](/blog/human-first-blind-review-bot-anchoring-law/#1-the-empirical-proof-the-bot-first-anchoring-law) of this series: letting a Tier-1 prose bot speak before a human is associated with a **`7.1x`** drop in human `CHANGES_REQUESTED` vetoes (`26.74% -> 3.76%`, `p = 2.29e-13`, Power `100%`), a `+22.34 pp` surge in rubber-stamping, and stacking `2+` bots drops human vetoes to **`2.20%`** (`N = 182`; see [`nq05_review_speed_bimodality_log.csv`](https://github.com/kumarshaz/pr-review-replication/blob/main/replication/results/pr_review/data_tables/nq05_review_speed_bimodality_log.csv) and [`multi_scale_sample_persistence_log.csv`](https://github.com/kumarshaz/pr-review-replication/blob/main/replication/results/pr_review/data_tables/multi_scale_sample_persistence_log.csv)). *(Observational caveat for skeptical CFOs: `Human_First` [`N = 86`] vs. `Bot_First` [`N = 426`] is observational since complex PRs stay open longer—which is why the suppression claim is anchored by the **`191`-repository paired intra-repository control** [`16.11% -> 10.50%`, `p = 2.48e-5`, Power `99.19%`] and the **`2+ Humans` vs. `1 Human + 1 Bot`** quorum comparison [`24.99% -> 3.91%`, Power `100%`].)*
 
 From a capital-allocation lens, **"seat utilization" on prose review bots is an anti-metric.** You are measuring how faithfully a smoke alarm keeps chirping after everyone in the building stopped hearing it.
 
@@ -88,25 +90,27 @@ config:
 ---
 flowchart TB
     %% title: Vanity AI QBR Metrics vs. Verified Board-Level Engineering KPIs
+    accTitle: Vanity AI QBR Metrics vs. Verified Board-Level Engineering KPIs
+    accDescr: Maps four vanity QBR metrics to the balance-sheet liabilities they obscure and the four verified board-level engineering KPIs that replace them.
     subgraph Vanity["1. Retire These Vanity QBR Metrics"]
         V1["PRs Merged per Engineer\n(Ignores Post-Merge Rework)"]:::warnNode
         V2["% PRs Touched by AI Bot\n(Celebrates Ambient Noise)"]:::warnNode
         V3["Total Review Comments / PR\n(Hides 91.8% Veteran Load)"]:::warnNode
-        V4["AI Bot Seat Utilization\n(Masks 61.2% Force-Push Risk)"]:::warnNode
+        V4["AI Bot Seat Utilization\n(Treats Licenses as ROI)"]:::warnNode
     end
 
     subgraph Hidden["2. Silent Balance-Sheet Liabilities Exposed"]
         H1["Simpson's Paradox & Java/C#\n56.16% Agent 30d SZZ Gap"]:::dangerNode
-        H2["7.1x Human Veto Collapse &\nFlat 4.2 Comm/PR Past Day 181"]:::dangerNode
+        H2["7.1x Veto Drop & Flat\n4.20-4.34 Comm/PR Past Day 181"]:::dangerNode
         H3["Senior Reviewer Gini 0.675\n2-6y Bench Sitting at 6.1%"]:::dangerNode
-        H4["Post-Review Force-Push Spike\n(+21.01 pp 30d SZZ Escape)"]:::dangerNode
+        H4["89.1% Advisory Overrides &\nForce-Push Spike (+21.01 pp)"]:::dangerNode
     end
 
     subgraph Board["3. Adopt These 4 Verified Board-Level KPIs"]
         B1["Cold-File 30d SZZ & Revert Rate\n(Stratified by Language Tier)"]:::safeNode
         B2["Human-First Review Ratio\n(>=90% on Tier-1 Core Paths)"]:::safeNode
         B3["Reviewer Workload Gini < 0.45\n& 2-6y Mid-Tenure Quota"]:::gateNode
-        B4["Force-Push Rate < 1% &\nPre-Flight Self-Triage Rate"]:::codeNode
+        B4["Force-Push Rate < 1% &\nBlocking Pre-Flight Self-Triage"]:::codeNode
     end
 
     V1 e1@==> H1
@@ -139,10 +143,10 @@ Replace the vanity QBR slides with four instrumentable metrics you can compute d
 
 | Retire This Vanity Metric | Adopt This Verified Board KPI | Operational Target | Empirical Anchor & Evidence File |
 | :--- | :--- | :--- | :--- |
-| **PRs Merged per Engineer** | **Cold-File 30-Day SZZ Bugfix & Revert Rate** | Track Agent vs. Human parity per language tier (`Rust/C++` parity vs. `Java/C#` mandatory guardrail watch) | Eliminates Simpson's Paradox (`-5.47 pp` cold-file test shield; `56.16%` vs. `25.00%` Managed OO gap) — [`nq06`](https://github.com/kumarshaz/pr-review-replication/blob/main/replication/results/pr_review/data_tables/nq06_assertion_theater_szz_log.csv) · [`nq07`](https://github.com/kumarshaz/pr-review-replication/blob/main/replication/results/pr_review/data_tables/nq07_language_turnover_szz_log.csv) |
-| **% PRs Covered by AI Review Bot** | **Human-First Review Ratio on Tier-1 Services** | **`>= 90%`** Human-First or Deterministic-Only on Auth, Payments, Settlement, and IaC | Protects against **`7.1x`** human CR collapse (`26.74% -> 3.76%`, `p = 2.29e-13`) and stacked-bot drop (`2.20%`) — [`nq05`](https://github.com/kumarshaz/pr-review-replication/blob/main/replication/results/pr_review/data_tables/nq05_review_speed_bimodality_log.csv) |
+| **PRs Merged per Engineer** | **Cold-File 30-Day SZZ Bugfix & Revert Rate** | Track Agent vs. Human parity per language tier (`Rust/C++/Go/Zig` parity vs. `Java/C#` mandatory guardrail watch) | Eliminates Simpson's Paradox (`-5.47 pp` cold-file test shield; `56.16%` vs. `25.00%` Managed OO gap) — [`nq06`](https://github.com/kumarshaz/pr-review-replication/blob/main/replication/results/pr_review/data_tables/nq06_assertion_theater_szz_log.csv) · [`nq07`](https://github.com/kumarshaz/pr-review-replication/blob/main/replication/results/pr_review/data_tables/nq07_language_turnover_szz_log.csv) |
+| **% PRs Covered by AI Review Bot** | **Human-First Review Ratio on Tier-1 Services** | **`>= 90%`** Human-First or Deterministic-Only on Auth, Payments, Settlement, and IaC | Protects against **`7.1x`** CR drop (`26.74% -> 3.76%`, `p = 2.29e-13`; `191`-repo control `16.11% -> 10.50%`) and stacked-bot drop (`2.20%`) — [`nq05`](https://github.com/kumarshaz/pr-review-replication/blob/main/replication/results/pr_review/data_tables/nq05_review_speed_bimodality_log.csv) |
 | **Total Review Comments / PR** | **Reviewer Workload Gini & `2–6y` Mid-Tenure Share** | Drive **Gini `< 0.45`**; expand `2–6y` active review quota to decentralize `6y+` saturation | Fixes **`Gini = 0.6747`** (`91.8%` on `6y+` veterans at `6.39%` CR vs. `2–6y` at `13.64%` CR) — [`nq08`](https://github.com/kumarshaz/pr-review-replication/blob/main/replication/results/pr_review/data_tables/nq08_queue_burst_and_fatigue_log.csv) |
-| **AI Bot Seat Utilization** | **Post-Review Force-Push Rate & Pre-Flight Self-Triage Rate** | Drive post-review force-push **`< 1%`**; fund blocking deterministic CI gates over prose-bot renewals | Closes **`+21.01 pp`** force-push SZZ hazard (`40.22% -> 61.22%`) and captures `-24.14 pp` pre-merge self-triage — [`nq04`](https://github.com/kumarshaz/pr-review-replication/blob/main/replication/results/pr_review/data_tables/nq04_pingpong_rework_szz_log.csv) · [`Jev Report`](https://github.com/kumarshaz/pr-review-replication/blob/main/replication/results/pr_review/JEV_JUDGMENT_AND_SZZ_REPORT.md) |
+| **AI Bot Seat Utilization** | **Post-Review Force-Push Rate & Blocking Pre-Flight Self-Triage** | Drive post-review force-push **`< 1%`**; fund blocking deterministic CI gates over advisory prose-bot renewals | Seat counts mask **`89.14%`** advisory overrides (`156/175`) and **`+21.01 pp`** force-push SZZ hazard (`40.22% -> 61.22%`) while blocking pre-flight drives `-24.14 pp` self-triage — [`nq04`](https://github.com/kumarshaz/pr-review-replication/blob/main/replication/results/pr_review/data_tables/nq04_pingpong_rework_szz_log.csv) · [`Jev Report`](https://github.com/kumarshaz/pr-review-replication/blob/main/replication/results/pr_review/JEV_JUDGMENT_AND_SZZ_REPORT.md) |
 
 ---
 
@@ -162,8 +166,9 @@ Here is the pragmatic **30 / 60 / 90-day execution roadmap** that requires zero 
 - Present that single 1-page baseline alongside your current QBR velocity slide. Numbers beat opinions in every executive room.
 
 ### Day 60 — Rewire CI Guardrails & Reallocate Renewal Budget
+*(All GitHub configuration templates below are ready to copy from [Part 2's Production Configuration Pack](/blog/human-first-blind-review-bot-anchoring-law/#4-copy-paste-production-configuration-pack).)*
 - Flip `.coderabbit.yaml` (or equivalent bot webhooks) to **Human-First Blind Review** (`auto_review: false`) on Tier-1 transactional, auth, and IaC repositories, while keeping deterministic scanners (`Semgrep`, `gitleaks`, `ast-grep`) active.
-- Lock branch rulesets (`dismiss_stale_reviews: true`, `require_last_push_approval: true`, block non-fast-forward force-pushes) to shut the `+21.01 pp` force-push escape hatch.
+- Lock branch rulesets (`dismiss_stale_reviews_on_push: true`, `require_last_push_approval: true`, block non-fast-forward force-pushes) to shut the `+21.01 pp` force-push escape hatch.
 - Turn on the **Cold-File Test Gate** for coding-agent PRs—prioritizing your `Java` and `.NET` services where agent 30d SZZ sits at `56.16%`.
 - Redirect upcoming multi-bot or redundant prose-bot renewals into executable architectural fitness functions (`NetArchTest`, `ArchUnit`, OpenAPI/AsyncAPI contract gates).
 
@@ -180,7 +185,7 @@ mindmap
   root(("Board-Level AI Governance"))
     ("1. Measure Real Risk")
       ("Cold-File 30d SZZ Rate")
-      ("Stratify Java/C# vs Rust/Go")
+      ("Stratify Managed OO / Dynamic / Compiled")
       ("Eliminate Simpson's Paradox")
     ("2. Protect Human Scrutiny")
       ("Human-First Ratio >= 90% Core")
@@ -202,10 +207,10 @@ mindmap
 
 AI coding harnesses made generating software nearly free. They did not make institutional judgment free.
 
-If your engineering scorecard celebrates rising PR throughput and 98% AI bot coverage while `91.8%` of real review accountability piles onto a shrinking handful of exhausted `6y+` veterans—and while your core `Java` and `.NET` services quietly absorb a `56.16%` coding-agent 30-day defect churn rate—you are not accelerating delivery. You are taking out a high-interest technical debt loan against next year's roadmap.
+If your engineering scorecard celebrates rising PR throughput and 98% AI bot coverage while `91.8%` of real review accountability piles onto a shrinking handful of exhausted `6y+` veterans—and while your core `Java` and `.NET` services quietly absorb a `56.16%` coding-agent 30-day SZZ bugfix rate (`42.24%` bugfix file churn)—you are not accelerating delivery. You are taking out a high-interest technical debt loan against next year's roadmap.
 
 Retire the vanity slides. Put **Cold-File SZZ, Human-First Review Ratio, Reviewer Workload Gini, and Post-Review Force-Push Rate** on your next board deck. That is how engineering leaders turn raw AI code volume into durable enterprise reliability.
 
 > **Verify Every Metric Yourself:** Read the full preprint on [**SSRN (`Abstract 7742641`)**](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7742641), inspect the frozen dataset archive on [**Zenodo (`DOI: 10.5281/zenodo.24452362`)**](https://doi.org/10.5281/zenodo.24452362), or clone [`kumarshaz/pr-review-replication`](https://github.com/kumarshaz/pr-review-replication) and run `python3 replication/run_replication.py` to independently audit all `36` SHA-256 verified JSON/CSV tables and `10,410` commit-attributed bare-git SZZ pull requests.
 
-*(This concludes my 3-part empirical series on AI PR governance: **Part 1** details the data analysis pipeline and stress-tests five viral AI code-review myths across 130,000+ PRs; **Part 2** delivers the copy-paste 4-stage Human-First Blind Review pipeline; and **Part 3** equips executives to govern AI verification on the balance sheet.)*
+*(This concludes my 3-part empirical series on AI PR governance: [**Part 1: Five Viral AI Code-Review Myths**](/blog/five-viral-ai-code-review-myths/) details the data analysis pipeline and stress-tests five viral myths across 130,000+ PRs; [**Part 2: Human-First Blind Review**](/blog/human-first-blind-review-bot-anchoring-law/) delivers the copy-paste 4-stage inverted GitHub PR pipeline; and **Part 3** equips executives to govern AI verification on the balance sheet.)*
